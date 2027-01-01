@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Heng Chee Sheng (@Thedappolice) — Dark Hardware-Lab Portfolio
+   Heng Chee Sheng (@Thedappolice) — Dark Hardware-Lab Portfolio (Rev 2)
+   Incorporates EE engineering thought-process case studies, F-pattern
+   mobile quick-scan card, editorial contrast, and purposeful motion.
    ========================================================================== */
 
 :root {
@@ -8,7 +10,7 @@
   --surface: #111722;
   --surface-hover: #161f2d;
   --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(245, 158, 11, 0.42);
+  --border-strong: rgba(245, 158, 11, 0.44);
   --text: #f1f5f9;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
@@ -18,6 +20,8 @@
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.14);
   --cyan: #38bdf8;
+  --pcb-blue: #103568;
+  --pcb-blue-dark: #0a2347;
 
   --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -25,7 +29,7 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --max-w: 1120px;
+  --max-w: 1140px;
 }
 
 *,
@@ -48,6 +52,19 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 /* Subtle PCB engineering dot grid & ambient workbench glows */
@@ -97,6 +114,29 @@ body {
   padding: 0 20px;
 }
 
+/* Scroll Reveal Motion (respects prefers-reduced-motion) */
+[data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-motion [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal]:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+  .vinyl-disc,
+  .pulse-led {
+    animation: none !important;
+  }
+}
+
 /* ==========================================================================
    Header
    ========================================================================== */
@@ -106,7 +146,7 @@ body {
   z-index: 50;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  background: rgba(7, 9, 13, 0.78);
+  background: rgba(7, 9, 13, 0.8);
   border-bottom: 1px solid var(--border);
 }
 
@@ -175,10 +215,10 @@ body {
 }
 
 /* ==========================================================================
-   Hero
+   Hero + Quick-Scan Card (F-Pattern)
    ========================================================================== */
 .hero {
-  padding: 58px 0 36px;
+  padding: 46px 0 36px;
 }
 
 .status-ribbon {
@@ -194,13 +234,14 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(16, 185, 129, 0.36);
   background: var(--emerald-soft);
   color: #6ee7b7;
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 500;
   letter-spacing: 0.04em;
 }
 
@@ -211,6 +252,7 @@ body {
   background: var(--emerald);
   box-shadow: 0 0 10px var(--emerald);
   animation: ledPulse 2.2s ease-in-out infinite;
+  flex-shrink: 0;
 }
 
 @keyframes ledPulse {
@@ -220,41 +262,57 @@ body {
 
 .status-meta {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-dim);
   letter-spacing: 0.05em;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.88fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 32px;
 }
 
 .hero-title-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px 16px;
-  margin-bottom: 16px;
+  gap: 10px 14px;
+  margin-bottom: 8px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.15rem, 6vw, 3.65rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.2rem, 5.6vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   font-weight: 700;
 }
 
 .handle-chip {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--amber);
   background: var(--amber-soft);
-  border: 1px solid rgba(245, 158, 11, 0.32);
+  border: 1px solid rgba(245, 158, 11, 0.34);
   padding: 4px 11px;
   border-radius: 999px;
 }
 
+.hero-role {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  letter-spacing: -0.01em;
+}
+
 .hero-lead {
-  max-width: 680px;
-  margin: 0 0 28px;
-  font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+  max-width: 620px;
+  margin: 0 0 26px;
+  font-size: clamp(1rem, 2vw, 1.12rem);
   color: var(--text-muted);
 }
 
@@ -266,19 +324,146 @@ body {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 36px;
+  gap: 10px;
 }
 
+/* Recruiter Quick-Scan Card (inspired by mobile-first hardware resume cards) */
+.quick-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(17, 23, 34, 0.96), rgba(10, 14, 21, 0.98));
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+}
+
+.quick-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.quick-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.quick-card-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #6ee7b7;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.quick-rows {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quick-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.quick-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quick-row dd {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.inline-case-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #fde68a;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 158, 11, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.inline-case-link:hover {
+  color: var(--amber);
+}
+
+.quick-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.quick-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.quick-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.quick-pill--amber {
+  background: var(--amber);
+  color: #090b0f;
+  border-color: var(--amber);
+  font-weight: 600;
+  flex: 1;
+}
+
+.quick-pill--amber:hover {
+  background: #fbbf24;
+  border-color: #fbbf24;
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
+  padding: 11px 17px;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
@@ -317,7 +502,7 @@ body {
   color: var(--text-muted);
   border-color: var(--border);
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
 }
 
 .btn-ghost:hover {
@@ -325,6 +510,7 @@ body {
   border-color: rgba(148, 163, 184, 0.34);
 }
 
+/* Telemetry Strip */
 .telemetry-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -336,32 +522,37 @@ body {
 }
 
 .telemetry-cell {
-  background: rgba(12, 16, 23, 0.92);
+  background: rgba(12, 16, 23, 0.94);
   padding: 15px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .telemetry-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   color: var(--text-dim);
 }
 
 .telemetry-val {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--text);
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.telemetry-sub {
+  font-size: 0.77rem;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
    Sections
    ========================================================================== */
 .section {
-  padding: 52px 0;
+  padding: 50px 0;
 }
 
 .section--compact {
@@ -374,17 +565,13 @@ body {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 16px;
-  margin-bottom: 24px;
-}
-
-.section-head--wrap {
-  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
 .section-kicker {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   letter-spacing: 0.09em;
   color: var(--amber);
   margin-bottom: 6px;
@@ -392,9 +579,20 @@ body {
 
 .section h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 3.6vw, 2.1rem);
-  letter-spacing: -0.02em;
-  line-height: 1.18;
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.section-intro {
+  margin: -8px 0 22px;
+  color: var(--text-muted);
+  font-size: 0.93rem;
+  max-width: 680px;
+}
+
+.section-intro strong {
+  color: var(--text);
 }
 
 .badge {
@@ -403,7 +601,7 @@ body {
   padding: 5px 11px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   letter-spacing: 0.06em;
   white-space: nowrap;
   flex-shrink: 0;
@@ -412,15 +610,22 @@ body {
 .badge--amber {
   color: #fcd34d;
   background: var(--amber-soft);
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+}
+
+.badge--emerald {
+  color: #6ee7b7;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.36);
 }
 
 /* ==========================================================================
    Flagship Keychain Card + Interactive AMOLED Simulator
    ========================================================================== */
-.flagship-card {
+.flagship-card,
+.pcb-card {
   display: grid;
-  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 345px) minmax(0, 1fr);
   gap: 32px;
   align-items: center;
   padding: 30px;
@@ -430,7 +635,8 @@ body {
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
 }
 
-.keychain-stage {
+.keychain-stage,
+.pcb-visual-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -575,19 +781,19 @@ body {
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .vinyl-artwork-title {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .vinyl-artwork-sub {
   font-family: var(--font-mono);
-  font-size: 0.45rem;
-  opacity: 0.82;
+  font-size: 0.44rem;
+  opacity: 0.84;
 }
 
 .vinyl-spindle {
@@ -669,7 +875,6 @@ body {
   color: #9fa8bd;
 }
 
-/* QR Overlay inside Simulator */
 .qr-view {
   position: absolute;
   inset: 0;
@@ -758,7 +963,7 @@ body {
   background: var(--bg-elev);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   cursor: pointer;
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
@@ -782,16 +987,212 @@ body {
 
 .keychain-caption {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--text-dim);
   text-align: center;
-  max-width: 270px;
+  max-width: 280px;
 }
 
+/* ==========================================================================
+   Interactive Blue Solder-Mask PCB Top-View Blueprint (Section 02)
+   ========================================================================== */
+.pcb-board {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  padding: 16px 14px 13px;
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, var(--pcb-blue), var(--pcb-blue-dark)),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 10px);
+  border: 2px solid rgba(96, 165, 250, 0.42);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  font-family: var(--font-mono);
+}
+
+.pcb-hole {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #07090d;
+  border: 2px solid #d97706;
+}
+.pcb-hole--tl { top: 7px; left: 7px; }
+.pcb-hole--tr { top: 7px; right: 7px; }
+.pcb-hole--bl { bottom: 7px; left: 7px; }
+.pcb-hole--br { bottom: 7px; right: 7px; }
+
+.pcb-silkscreen-top,
+.pcb-silkscreen-bot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: rgba(241, 245, 249, 0.78);
+  padding: 0 12px;
+}
+
+.pcb-silkscreen-top {
+  margin-bottom: 10px;
+}
+
+.pcb-silkscreen-bot {
+  margin-top: 10px;
+}
+
+.pcb-layout-inner {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 6px;
+  border: 1px dashed rgba(241, 245, 249, 0.25);
+  border-radius: 8px;
+  background: rgba(7, 20, 42, 0.45);
+}
+
+.pcb-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pcb-nano {
+  position: relative;
+  width: 64px;
+  height: 132px;
+  border-radius: 5px;
+  background: #0d2b57;
+  border: 1.5px solid rgba(147, 197, 253, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px 4px 6px;
+  box-shadow: inset 0 0 0 3px rgba(251, 191, 36, 0.12);
+}
+
+.pcb-usb {
+  position: absolute;
+  top: -4px;
+  width: 24px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(#cbd5e1, #64748b);
+  border: 1px solid #334155;
+}
+
+.pcb-comp-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.pcb-comp-sub {
+  margin-top: 4px;
+  font-size: 0.48rem;
+  color: #93c5fd;
+}
+
+.pcb-terminal {
+  width: 54px;
+  height: 24px;
+  border-radius: 4px;
+  background: #1d4ed8;
+  border: 1.5px solid #93c5fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.52rem;
+  color: #eff6ff;
+}
+
+.pcb-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.pcb-btn-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+
+.pcb-arcade-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #991b1b;
+  background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 70%);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7f1d1d, 0 5px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pcb-arcade-btn:hover {
+  filter: brightness(1.1);
+}
+
+.pcb-arcade-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7f1d1d;
+}
+
+.pcb-matrix-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 8px;
+  background: #111318;
+  border: 1.5px solid #334155;
+}
+
+.pcb-matrix-grid {
+  width: 122px;
+  height: 122px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 3px;
+}
+
+.pcb-led {
+  border-radius: 50%;
+  background: #27272a;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pcb-led.is-on {
+  background: #ff3b30;
+  box-shadow: 0 0 7px rgba(255, 59, 48, 0.9);
+}
+
+.pcb-matrix-part {
+  font-size: 0.48rem;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+}
+
+/* Shared Spotlight Details */
 .flagship-summary {
-  margin: 0 0 22px;
+  margin: 0 0 20px;
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: 0.98rem;
 }
 
 .flagship-summary strong {
@@ -801,14 +1202,14 @@ body {
 .spec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 11px;
   margin-bottom: 20px;
 }
 
 .spec-item {
-  padding: 13px 14px;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
-  background: rgba(7, 9, 13, 0.65);
+  background: rgba(7, 9, 13, 0.68);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -817,15 +1218,71 @@ body {
 
 .spec-k {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   letter-spacing: 0.08em;
   color: var(--amber);
 }
 
 .spec-v {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--text);
-  line-height: 1.4;
+  line-height: 1.42;
+}
+
+.card-footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.card-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-case {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  background: var(--amber-soft);
+  color: #fcd34d;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-case:hover {
+  background: var(--amber);
+  color: #090b0f;
+  border-color: var(--amber);
+}
+
+.btn-repo-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-decoration: none;
+  transition: all 0.16s ease;
+}
+
+.btn-repo-sm:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.35);
 }
 
 /* ==========================================================================
@@ -873,7 +1330,6 @@ body {
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
-  text-decoration: none;
   color: inherit;
   transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
 }
@@ -928,29 +1384,20 @@ body {
   margin: 0 0 8px;
   font-size: 1.12rem;
   line-height: 1.25;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
 }
 
-.project-card h3 .ext-arrow {
-  color: var(--text-dim);
-  font-size: 0.95rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  transition: color 0.16s ease, transform 0.16s ease;
+.project-card h3 a {
+  color: var(--text);
+  text-decoration: none;
 }
 
-.project-card:hover h3 .ext-arrow {
-  color: var(--amber);
-  transform: translate(2px, -2px);
+.project-card h3 a:hover {
+  color: #fcd34d;
 }
 
 .project-desc {
-  margin: 0 0 16px;
-  font-size: 0.9rem;
+  margin: 0 0 14px;
+  font-size: 0.89rem;
   color: var(--text-muted);
   flex: 1;
 }
@@ -968,13 +1415,61 @@ body {
   background: rgba(7, 9, 13, 0.55);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.7rem;
 }
 
 .chip--lang {
   color: #fcd34d;
   border-color: rgba(245, 158, 11, 0.34);
   background: var(--amber-soft);
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.card-notes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  background: var(--amber-soft);
+  color: #fcd34d;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.card-notes-btn:hover {
+  background: var(--amber);
+  color: #090b0f;
+  border-color: var(--amber);
+}
+
+.card-gh-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-left: auto;
+  transition: color 0.15s ease;
+}
+
+.card-gh-link:hover {
+  color: var(--text);
 }
 
 /* ==========================================================================
@@ -1087,6 +1582,193 @@ body {
   letter-spacing: 0.04em;
 }
 
+/* ==========================================================================
+   Engineering Case-Study Slide-Over Drawer
+   ========================================================================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(3, 5, 9, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.drawer-backdrop[hidden] {
+  display: none;
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+}
+
+.drawer-panel {
+  width: 100%;
+  max-width: 620px;
+  height: 100%;
+  background: #0b0f17;
+  border-left: 1px solid rgba(245, 158, 11, 0.28);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(36px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.65);
+}
+
+.drawer-backdrop.is-open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(12, 16, 23, 0.95);
+}
+
+.drawer-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  margin-bottom: 5px;
+}
+
+.drawer-title {
+  margin: 0;
+  font-size: 1.38rem;
+  line-height: 1.2;
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-close:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.case-section {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 23, 34, 0.78);
+  border: 1px solid var(--border);
+}
+
+.case-section h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.case-section p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.case-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.case-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.48;
+}
+
+.case-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--emerald);
+}
+
+.case-list strong {
+  color: var(--text);
+}
+
+.case-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.case-metric {
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: rgba(7, 9, 13, 0.72);
+  border: 1px solid var(--border);
+}
+
+.case-metric-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.07em;
+  margin-bottom: 3px;
+}
+
+.case-metric-v {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+.drawer-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(12, 16, 23, 0.96);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .noscript-note {
   grid-column: 1 / -1;
   color: var(--text-muted);
@@ -1099,8 +1781,14 @@ body {
 /* ==========================================================================
    Responsive Breakpoints (Mobile-First QR Scan Polish)
    ========================================================================== */
-@media (max-width: 960px) {
-  .flagship-card {
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .flagship-card,
+  .pcb-card {
     grid-template-columns: 1fr;
     padding: 24px;
   }
@@ -1109,10 +1797,7 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .stack-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .stack-grid,
   .telemetry-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1132,21 +1817,24 @@ body {
   }
 
   .hero {
-    padding: 36px 0 24px;
+    padding: 32px 0 24px;
   }
 
   .section {
     padding: 38px 0;
   }
 
-  .flagship-card {
+  .flagship-card,
+  .pcb-card {
     padding: 20px 16px;
     gap: 24px;
   }
 
   .spec-grid,
   .projects-grid,
-  .stack-grid {
+  .stack-grid,
+  .telemetry-strip,
+  .case-metrics {
     grid-template-columns: 1fr;
   }
 
@@ -1157,6 +1845,22 @@ body {
 
   .btn {
     width: 100%;
+  }
+
+  .quick-card {
+    padding: 16px;
+  }
+
+  .quick-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .drawer-header,
+  .drawer-body,
+  .drawer-footer {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .cta-banner {
