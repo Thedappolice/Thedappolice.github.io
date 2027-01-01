@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090d" />
+  <meta name="description" content="Heng Chee Sheng (@Thedappolice) — Embedded systems & C/C++ student building low-level drivers, flight controllers, and ESP32-S3 AMOLED hardware." />
+  <meta property="og:title" content="Heng Chee Sheng (@Thedappolice) — Embedded Systems Portfolio" />
+  <meta property="og:description" content="ESP32-S3 AMOLED hardware, low-level C/C++ peripheral drivers, flight controller firmware, and embedded projects." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thedappolice.github.io/" />
+  <title>Heng Chee Sheng (@Thedappolice) — Embedded & Firmware Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="pcb-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--amber" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--emerald" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Heng Chee Sheng Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-handle">@Thedappolice</span>
+      </a>
+      <nav class="nav" aria-label="Primary Navigation">
+        <a href="#flagship">Keychain</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a class="nav-gh" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91 0.58 0.11 0.79-0.25 0.79-0.56 0-0.28-0.01-1.02-0.02-2-3.2 0.7-3.88-1.54-3.88-1.54-0.52-1.33-1.28-1.69-1.28-1.69-1.05-0.72 0.08-0.7 0.08-0.7 1.16 0.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37 0.96 0.1-0.75 0.4-1.26 0.73-1.55-2.55-0.29-5.24-1.28-5.24-5.69 0-1.26 0.45-2.29 1.19-3.09-0.12-0.29-0.52-1.46 0.11-3.05 0 0 0.97-0.31 3.17 1.18 0.92-0.26 1.91-0.38 2.89-0.39 0.98 0.01 1.97 0.13 2.89 0.39 2.2-1.49 3.16-1.18 3.16-1.18 0.63 1.59 0.23 2.76 0.11 3.05 0.74 0.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68 0.41 0.36 0.78 1.06 0.78 2.13 0 1.54-0.01 2.78-0.01 3.16 0 0.31 0.21 0.68 0.8 0.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35 0.5 12 0.5z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-ribbon">
+          <span class="status-pill">
+            <span class="pulse-led" aria-hidden="true"></span>
+            SYS::ONLINE // EMBEDDED &amp; FIRMWARE LAB
+          </span>
+          <span class="status-meta" id="scan-greeting">POCKET QR READY · REV 2027</span>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-title-row">
+            <h1>Heng Chee Sheng</h1>
+            <span class="handle-chip">@Thedappolice</span>
+          </div>
+
+          <p class="hero-lead">
+            Just another student trying to do his best at improving — building low-level
+            <strong>C / C++ hardware drivers</strong>, <strong>modular flight controllers</strong>,
+            and <strong>ESP32-S3 AMOLED</strong> pocket devices from bare datasheets up.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>Inspect Projects</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="#flagship">
+              <span>Interactive Keychain</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
+              <span>github.com/Thedappolice</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="telemetry-strip" aria-label="Hardware profile summary">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">PRIMARY TARGETS</span>
+            <span class="telemetry-val">ESP32-S3 / AVR</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">CORE LANGUAGES</span>
+            <span class="telemetry-val">C / C++17 / Kotlin</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">BUSES &amp; RF</span>
+            <span class="telemetry-val">QSPI · I2C · BLE</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">PUBLIC REPOS</span>
+            <span class="telemetry-val" id="repo-count-stat">8 Active Builds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Project: ESP32-S3 AMOLED Music Keychain -->
+    <section class="section" id="flagship">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">01 // FLAGSHIP HARDWARE BUILD</span>
+            <h2>ESP32-S3 AMOLED Music Keychain</h2>
+          </div>
+          <span class="badge badge--amber">ACTIVE FIRMWARE</span>
+        </div>
+
+        <div class="flagship-card">
+          <!-- Interactive Round AMOLED Keychain Simulator -->
+          <div class="keychain-stage">
+            <div class="keychain-lanyard" aria-hidden="true"></div>
+            <div class="amoled-bezel" id="keychain-bezel" role="button" tabindex="0" aria-label="Interactive Music Keychain display — tap to toggle HUD or pause">
+              <div class="amoled-screen" id="amoled-screen" data-state="spinning">
+                <!-- Spinning Vinyl View -->
+                <div class="vinyl-view" id="vinyl-view">
+                  <div class="vinyl-disc" id="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-artwork">
+                      <span class="vinyl-artwork-tag">BLE SYNC</span>
+                      <span class="vinyl-artwork-spacer" aria-hidden="true"></span>
+                      <span class="vinyl-artwork-title">ESP32-S3</span>
+                      <span class="vinyl-artwork-sub">466×466 AMOLED</span>
+                    </div>
+                    <div class="vinyl-spindle"></div>
+                  </div>
+                  <div class="pause-badge" id="pause-badge" aria-hidden="true">
+                    <span></span><span></span>
+                  </div>
+                  <div class="hud-bar" id="hud-bar" aria-hidden="true">
+                    <div class="hud-marquee">
+                      <span id="hud-track-name">Midnight Telemetry — Keychain Demo</span>
+                    </div>
+                    <div class="hud-sub" id="hud-sub-text">PLAYING · 94%</div>
+                  </div>
+                </div>
+
+                <!-- Shake-to-QR View -->
+                <div class="qr-view" id="qr-view" aria-hidden="true">
+                  <span class="qr-top-label">PORTFOLIO</span>
+                  <div class="qr-card-mini">
+                    <div class="qr-sim-matrix" id="qr-sim-matrix" aria-label="Stylized QR code preview"></div>
+                  </div>
+                  <span class="qr-url-mini">thedappolice.github.io</span>
+                  <span class="qr-hint-mini" id="qr-hint-mini">Tap to close</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="keychain-controls">
+              <button class="ctrl-btn" id="btn-tap-screen" type="button">Tap Screen</button>
+              <button class="ctrl-btn ctrl-btn--amber" id="btn-shake-sim" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 8l-2 4 2 4M19 8l2 4-2 4M9 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                </svg>
+                <span>Shake for QR</span>
+              </button>
+              <button class="ctrl-btn" id="btn-next-track" type="button">Next &raquo;</button>
+            </div>
+            <p class="keychain-caption" id="keychain-caption">
+              Interactive model of the 1.75&Prime; round CO5300 AMOLED — try tapping or shaking it.
+            </p>
+          </div>
+
+          <!-- Technical Architecture Breakdown -->
+          <div class="flagship-details">
+            <p class="flagship-summary">
+              A battery-powered wearable BLE music controller built on the
+              <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong>. Streams live album art from a phone
+              over custom chunked BLE GATT packets into 8&nbsp;MB OPI PSRAM, spins it smoothly on a
+              pure-black 466&times;466 round AMOLED, settles upright with the onboard 6-axis IMU when paused,
+              and reveals this portfolio QR card on a deliberate wrist shake.
+            </p>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-k">DISPLAY &amp; UI</span>
+                <span class="spec-v">CO5300 QSPI 466&times;466 AMOLED · LVGL v8/v9 · Even-Coordinate Rounder</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">IMAGE PIPELINE</span>
+                <span class="spec-v">Self-contained Baseline JPEG Decoder · Double-Buffered PSRAM Canvas</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">IMU &amp; GESTURES</span>
+                <span class="spec-v">QMI8658 Gravity Pendulum Settle + Multi-Peak Shake-to-QR Filter</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">POWER &amp; TOUCH</span>
+                <span class="spec-v">AXP2101 PMIC LDO Rail Gating · ESP32 Deep Sleep · CST9217 Pocket Guard</span>
+              </div>
+            </div>
+
+            <div class="tag-row">
+              <span class="chip chip--lang">C++17</span>
+              <span class="chip">ESP32-S3R8</span>
+              <span class="chip">NimBLE / BLE GATT</span>
+              <span class="chip">QMI8658 IMU</span>
+              <span class="chip">AXP2101 PMIC</span>
+              <span class="chip">LVGL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head--wrap">
+          <div>
+            <span class="section-kicker">02 // OPEN-SOURCE REPOSITORIES</span>
+            <h2>Hardware, Firmware &amp; Code</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" type="button">All</button>
+            <button class="filter-btn" data-filter="firmware" role="tab" aria-selected="false" type="button">Firmware &amp; Robotics</button>
+            <button class="filter-btn" data-filter="drivers" role="tab" aria-selected="false" type="button">Drivers</button>
+            <button class="filter-btn" data-filter="apps" role="tab" aria-selected="false" type="button">Games &amp; Apps</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated cleanly via script.js with full fallback -->
+          <noscript>
+            <p class="noscript-note">
+              Enable JavaScript to filter repositories, or browse all repositories directly at
+              <a href="https://github.com/Thedappolice?tab=repositories">github.com/Thedappolice</a>.
+            </p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware & Engineering Stack -->
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">03 // BENCH &amp; TOOLCHAIN</span>
+            <h2>Hardware &amp; Engineering Stack</h2>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index">MCU</span>
+              <h3>Microcontrollers</h3>
+            </div>
+            <ul class="stack-list">
+              <li>ESP32-S3R8 (8 MB OPI PSRAM / 16 MB Flash)</li>
+              <li>Makeblock HaloCode (ESP32 SoC)</li>
+              <li>ATmega328P / AVR (Arduino Nano &amp; Uno)</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index">BUS</span>
+              <h3>Buses &amp; RF</h3>
+            </div>
+            <ul class="stack-list">
+              <li>QSPI High-Speed Display Bus (40–80 MHz)</li>
+              <li>BLE GATT (Custom Chunked Binary Framing)</li>
+              <li>I2C (400 kHz Shared Peripheral Bus)</li>
+              <li>LEDC Hardware PWM &amp; ESC Motor Control</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index">IC</span>
+              <h3>Sensors &amp; Peripherals</h3>
+            </div>
+            <ul class="stack-list">
+              <li>6-Axis IMUs: QMI8658, MPU6887, MPU6050</li>
+              <li>Displays: CO5300 AMOLED, MAX72xx, 8&times;8 LED, 7-Seg</li>
+              <li>Power &amp; IO: AXP2101 PMIC, TCA9554, CST9217 Touch</li>
+            </ul>
+          </article>
+
+          <article class="stack-card">
+            <div class="stack-card-head">
+              <span class="stack-index">DEV</span>
+              <h3>Languages &amp; Tools</h3>
+            </div>
+            <ul class="stack-list">
+              <li>C &amp; Embedded C++17 (Register &amp; Driver Level)</li>
+              <li>LVGL v8 / v9 &amp; Custom PSRAM Pipelines</li>
+              <li>PlatformIO, Arduino IDE, Git &amp; GitHub</li>
+              <li>Kotlin</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="section-kicker">04 // CONNECT</span>
+            <h2>Explore the code on GitHub</h2>
+            <p class="cta-sub">
+              Every driver, flight-control module, and embedded experiment lives on my GitHub profile.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
+            <span>Visit @Thedappolice</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-mono">HENG CHEE SHENG // @THEDAPPOLICE</span>
+      <span class="footer-sep" aria-hidden="true">&bull;</span>
+      <span>Built for desktop &amp; pocket AMOLED QR scans</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
