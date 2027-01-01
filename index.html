@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#07090d" />
-  <meta name="description" content="Heng Chee Sheng (@Thedappolice) — Embedded systems & C/C++ student building low-level drivers, flight controllers, and ESP32-S3 AMOLED hardware." />
-  <meta property="og:title" content="Heng Chee Sheng (@Thedappolice) — Embedded Systems Portfolio" />
-  <meta property="og:description" content="ESP32-S3 AMOLED hardware, low-level C/C++ peripheral drivers, flight controller firmware, and embedded projects." />
+  <meta name="description" content="Heng Chee Sheng (@Thedappolice) — Electrical & Embedded Systems student building ESP32-S3 AMOLED firmware, custom PCBs, flight controllers, and low-level C/C++ drivers." />
+  <meta property="og:title" content="Heng Chee Sheng (@Thedappolice) — Hardware & Embedded Systems Portfolio" />
+  <meta property="og:description" content="Engineering case studies, ESP32-S3 AMOLED keychain firmware, custom PCBWay hardware, modular flight controller, and C/C++ peripheral drivers." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thedappolice.github.io/" />
-  <title>Heng Chee Sheng (@Thedappolice) — Embedded & Firmware Portfolio</title>
+  <title>Heng Chee Sheng (@Thedappolice) — Hardware &amp; Embedded Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +29,8 @@
       </a>
       <nav class="nav" aria-label="Primary Navigation">
         <a href="#flagship">Keychain</a>
-        <a href="#projects">Projects</a>
+        <a href="#pcb-build">PCB Build</a>
+        <a href="#projects">Case Studies</a>
         <a href="#stack">Stack</a>
         <a class="nav-gh" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
@@ -42,71 +43,120 @@
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero: F-Pattern Editorial Left + Mobile-First Quick-Scan Recruiter Card Right -->
     <section class="hero">
       <div class="container">
         <div class="status-ribbon">
           <span class="status-pill">
             <span class="pulse-led" aria-hidden="true"></span>
-            SYS::ONLINE // EMBEDDED &amp; FIRMWARE LAB
+            OPEN TO HARDWARE / EMBEDDED INTERNSHIPS
           </span>
-          <span class="status-meta" id="scan-greeting">POCKET QR READY · REV 2027</span>
+          <span class="status-meta">EE &amp; FIRMWARE PORTFOLIO // REV 2027</span>
         </div>
 
-        <div class="hero-content">
-          <div class="hero-title-row">
-            <h1>Heng Chee Sheng</h1>
-            <span class="handle-chip">@Thedappolice</span>
+        <div class="hero-grid">
+          <div class="hero-main">
+            <div class="hero-title-row">
+              <h1>Heng Chee Sheng</h1>
+              <span class="handle-chip">@Thedappolice</span>
+            </div>
+
+            <p class="hero-role">Electrical &amp; Embedded Systems Student · Firmware &amp; PCB Builder</p>
+
+            <p class="hero-lead">
+              Building bare-datasheet <strong>C / C++ peripheral drivers</strong>,
+              <strong>closed-loop flight controllers</strong>, <strong>custom fabricated PCBs</strong>,
+              and <strong>ESP32-S3 AMOLED</strong> wearables — engineered from register maps to bench verification.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">
+                <span>Engineering Case Studies</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-secondary" href="#flagship">
+                <span>Try Keychain Demo</span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
+                <span>github.com/Thedappolice</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
           </div>
 
-          <p class="hero-lead">
-            Just another student trying to do his best at improving — building low-level
-            <strong>C / C++ hardware drivers</strong>, <strong>modular flight controllers</strong>,
-            and <strong>ESP32-S3 AMOLED</strong> pocket devices from bare datasheets up.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <span>Inspect Projects</span>
-              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-            <a class="btn btn-secondary" href="#flagship">
-              <span>Interactive Keychain</span>
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
-              <span>github.com/Thedappolice</span>
-              <span aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
+          <!-- Compact Recruiter Quick-Scan Card (optimized for QR scans on phones) -->
+          <aside class="quick-card" aria-label="Recruiter Quick Scan Summary">
+            <div class="quick-card-head">
+              <span class="quick-card-tag">QUICK SCAN // HARDWARE CV</span>
+              <span class="quick-card-code">QR::LIVE</span>
+            </div>
+            <dl class="quick-rows">
+              <div class="quick-row">
+                <dt>Maker</dt>
+                <dd class="quick-links">
+                  <button class="inline-case-link" type="button" data-case="music-keychain">ESP32-S3 Keychain</button>,
+                  <button class="inline-case-link" type="button" data-case="pcbway-matrix">Custom PCBWay Console</button>,
+                  <button class="inline-case-link" type="button" data-case="C-for-Halocode">Halocode C</button>,
+                  <button class="inline-case-link" type="button" data-case="Drone">Drone FC</button>,
+                  <button class="inline-case-link" type="button" data-case="gravity-time">Gravity Sand</button>
+                </dd>
+              </div>
+              <div class="quick-row">
+                <dt>Stack</dt>
+                <dd>C, C++17, ESP32-S3, AVR, QSPI, I2C, BLE GATT, LEDC PWM, LVGL, PlatformIO, Gerber/PCB</dd>
+              </div>
+              <div class="quick-row">
+                <dt>Focus</dt>
+                <dd>Register-level drivers, IMU signal filtering, power-gated firmware, custom PCB bring-up</dd>
+              </div>
+              <div class="quick-row">
+                <dt>Verified</dt>
+                <dd>877 KB ESP32-S3 firmware (10% RAM) · 2-layer PCBWay hardware · 8 public GitHub repos</dd>
+              </div>
+            </dl>
+            <div class="quick-card-foot">
+              <button class="quick-pill quick-pill--amber" type="button" data-case="music-keychain">
+                Read Keychain Breakdown &rarr;
+              </button>
+              <a class="quick-pill" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
+                GitHub &#8599;
+              </a>
+            </div>
+          </aside>
         </div>
 
-        <div class="telemetry-strip" aria-label="Hardware profile summary">
+        <!-- F-Pattern Quantified Highlights Strip -->
+        <div class="telemetry-strip" aria-label="Quantified engineering highlights">
           <div class="telemetry-cell">
-            <span class="telemetry-label">PRIMARY TARGETS</span>
-            <span class="telemetry-val">ESP32-S3 / AVR</span>
+            <span class="telemetry-label">DISPLAY PIPELINE</span>
+            <span class="telemetry-val">466&times;466 QSPI @ 40 MHz</span>
+            <span class="telemetry-sub">PSRAM double-buffered · 10% SRAM</span>
           </div>
           <div class="telemetry-cell">
-            <span class="telemetry-label">CORE LANGUAGES</span>
-            <span class="telemetry-val">C / C++17 / Kotlin</span>
+            <span class="telemetry-label">IMU SIGNAL FILTERING</span>
+            <span class="telemetry-val">&plusmn;8g @ 62.5 Hz / 3-Peak</span>
+            <span class="telemetry-sub">QMI8658 gravity + shake rejection</span>
           </div>
           <div class="telemetry-cell">
-            <span class="telemetry-label">BUSES &amp; RF</span>
-            <span class="telemetry-val">QSPI · I2C · BLE</span>
+            <span class="telemetry-label">PCB FABRICATION</span>
+            <span class="telemetry-val">2-Layer PCBWay Gerber</span>
+            <span class="telemetry-sub">Custom Nano + 8&times;8 matrix board</span>
           </div>
           <div class="telemetry-cell">
-            <span class="telemetry-label">PUBLIC REPOS</span>
-            <span class="telemetry-val" id="repo-count-stat">8 Active Builds</span>
+            <span class="telemetry-label">CONTROL &amp; PHYSICS</span>
+            <span class="telemetry-val">3-Axis PID · 64-Particle Sim</span>
+            <span class="telemetry-sub">Anti-windup drone FC + IMU sand</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Flagship Project: ESP32-S3 AMOLED Music Keychain -->
-    <section class="section" id="flagship">
+    <!-- 01: Flagship Project — ESP32-S3 AMOLED Music Keychain -->
+    <section class="section" id="flagship" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">01 // FLAGSHIP HARDWARE BUILD</span>
+            <span class="section-kicker">01 // FLAGSHIP FIRMWARE &amp; WEARABLE BUILD</span>
             <h2>ESP32-S3 AMOLED Music Keychain</h2>
           </div>
           <span class="badge badge--amber">ACTIVE FIRMWARE</span>
@@ -126,7 +176,7 @@
                       <span class="vinyl-artwork-tag">BLE SYNC</span>
                       <span class="vinyl-artwork-spacer" aria-hidden="true"></span>
                       <span class="vinyl-artwork-title">ESP32-S3</span>
-                      <span class="vinyl-artwork-sub">466×466 AMOLED</span>
+                      <span class="vinyl-artwork-sub">466&times;466 AMOLED</span>
                     </div>
                     <div class="vinyl-spindle"></div>
                   </div>
@@ -171,51 +221,176 @@
           <!-- Technical Architecture Breakdown -->
           <div class="flagship-details">
             <p class="flagship-summary">
-              A battery-powered wearable BLE music controller built on the
-              <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong>. Streams live album art from a phone
-              over custom chunked BLE GATT packets into 8&nbsp;MB OPI PSRAM, spins it smoothly on a
-              pure-black 466&times;466 round AMOLED, settles upright with the onboard 6-axis IMU when paused,
-              and reveals this portfolio QR card on a deliberate wrist shake.
+              Engineered a battery-powered BLE music controller on the
+              <strong>Waveshare ESP32-S3-Touch-AMOLED-1.75</strong>. Streams chunked baseline JPEG album art
+              over BLE GATT into <strong>8&nbsp;MB OPI PSRAM</strong>, aligns partial flushes to the CO5300's
+              even-coordinate constraint, settles artwork upright with the <strong>QMI8658 6-axis IMU</strong>,
+              and opens a verified <strong>Version 3-Q portfolio QR card</strong> on a deliberate wrist shake.
             </p>
 
             <div class="spec-grid">
               <div class="spec-item">
-                <span class="spec-k">DISPLAY &amp; UI</span>
-                <span class="spec-v">CO5300 QSPI 466&times;466 AMOLED · LVGL v8/v9 · Even-Coordinate Rounder</span>
+                <span class="spec-k">MEMORY &amp; DISPLAY MATH</span>
+                <span class="spec-v">466&times;466 RGB565 &times; 2 (868 KB) + 512 KB BLE RX + 135 KB QR in PSRAM · 33.8 KB SRAM</span>
               </div>
               <div class="spec-item">
-                <span class="spec-k">IMAGE PIPELINE</span>
-                <span class="spec-v">Self-contained Baseline JPEG Decoder · Double-Buffered PSRAM Canvas</span>
+                <span class="spec-k">SHAKE &amp; GRAVITY FILTER</span>
+                <span class="spec-v">QMI8658 &plusmn;8g @ 62.5 Hz · &alpha;=0.80 high-pass · 3 peaks &gt;13.5 m/s&sup2; w/ dot &lt;0.25</span>
               </div>
               <div class="spec-item">
-                <span class="spec-k">IMU &amp; GESTURES</span>
-                <span class="spec-v">QMI8658 Gravity Pendulum Settle + Multi-Peak Shake-to-QR Filter</span>
+                <span class="spec-k">QR GEOMETRY &amp; ECC</span>
+                <span class="spec-v">ISO 18004 V3-Q (29&times;29, 25% ECC) · 7 px/mod + 4-mod quiet zone · 183.8 px &lt; 233 px radius</span>
               </div>
               <div class="spec-item">
-                <span class="spec-k">POWER &amp; TOUCH</span>
-                <span class="spec-v">AXP2101 PMIC LDO Rail Gating · ESP32 Deep Sleep · CST9217 Pocket Guard</span>
+                <span class="spec-k">POWER &amp; VERIFICATION</span>
+                <span class="spec-v">AXP2101 LDO rail snapshotting + deep sleep · 877 KB flash (27%) · OpenCV 4-rot QR verified</span>
               </div>
             </div>
 
-            <div class="tag-row">
-              <span class="chip chip--lang">C++17</span>
-              <span class="chip">ESP32-S3R8</span>
-              <span class="chip">NimBLE / BLE GATT</span>
-              <span class="chip">QMI8658 IMU</span>
-              <span class="chip">AXP2101 PMIC</span>
-              <span class="chip">LVGL</span>
+            <div class="card-footer-row">
+              <div class="tag-row">
+                <span class="chip chip--lang">C++17</span>
+                <span class="chip">ESP32-S3R8</span>
+                <span class="chip">BLE GATT</span>
+                <span class="chip">QMI8658</span>
+                <span class="chip">AXP2101</span>
+                <span class="chip">LVGL v8/v9</span>
+              </div>
+              <button class="btn-case" type="button" data-case="music-keychain">
+                <span>Engineering Case Study</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Grid -->
-    <section class="section" id="projects">
+    <!-- 02: Custom Fabricated PCB Hardware Build (2024 Arduino Nano + 8x8 Matrix) -->
+    <section class="section" id="pcb-build" data-reveal>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">02 // CUSTOM PCB FABRICATION &amp; BRING-UP</span>
+            <h2>Arduino Nano 8&times;8 LED Matrix Arcade PCB</h2>
+          </div>
+          <span class="badge badge--emerald">PCBWAY FABRICATED</span>
+        </div>
+
+        <div class="pcb-card">
+          <!-- Interactive Solder-Mask PCB Top-View Blueprint -->
+          <div class="pcb-visual-wrap">
+            <div class="pcb-board" id="pcb-board" role="region" aria-label="Interactive top-view blueprint of the 2024 custom PCBWay Arduino Nano LED Matrix board">
+              <div class="pcb-hole pcb-hole--tl" aria-hidden="true"></div>
+              <div class="pcb-hole pcb-hole--tr" aria-hidden="true"></div>
+              <div class="pcb-hole pcb-hole--bl" aria-hidden="true"></div>
+              <div class="pcb-hole pcb-hole--br" aria-hidden="true"></div>
+
+              <div class="pcb-silkscreen-top">
+                <span>THEDAPPOLICE // REV 1.0</span>
+                <span>PCBWAY 2L</span>
+              </div>
+
+              <div class="pcb-layout-inner">
+                <!-- Left Column: Arduino Nano + Screw Terminal -->
+                <div class="pcb-left-col">
+                  <div class="pcb-nano">
+                    <div class="pcb-usb" aria-hidden="true"></div>
+                    <span class="pcb-comp-label">ARDUINO<br/>NANO</span>
+                    <span class="pcb-comp-sub">ATmega328P</span>
+                  </div>
+                  <div class="pcb-terminal">
+                    <span>PWR IN</span>
+                  </div>
+                </div>
+
+                <!-- Right Column: 4 Tactile Arcade Buttons + 8x8 1588BS Matrix -->
+                <div class="pcb-right-col">
+                  <div class="pcb-btn-row">
+                    <button class="pcb-arcade-btn" type="button" data-pcb-mode="snake" title="Show Snake pattern">UP</button>
+                    <button class="pcb-arcade-btn" type="button" data-pcb-mode="tetris" title="Show Tetris pattern">LT</button>
+                  </div>
+
+                  <div class="pcb-matrix-shell">
+                    <div class="pcb-matrix-grid" id="pcb-matrix-grid" aria-label="8 by 8 LED dot matrix preview"></div>
+                    <span class="pcb-matrix-part">1588BS 8&times;8 MATRIX</span>
+                  </div>
+
+                  <div class="pcb-btn-row">
+                    <button class="pcb-arcade-btn" type="button" data-pcb-mode="heart" title="Show Symbol pattern">DN</button>
+                    <button class="pcb-arcade-btn" type="button" data-pcb-mode="wave" title="Show Multiplex scan">RT</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pcb-silkscreen-bot">
+                <span>GERBER FAB · 1588BS PINOUT</span>
+                <span id="pcb-pattern-label">MODE: SNAKE</span>
+              </div>
+            </div>
+            <p class="keychain-caption">
+              Tap any of the 4 red tactile buttons on the PCB blueprint to test LED matrix modes.
+            </p>
+          </div>
+
+          <!-- PCB Hardware & Bring-Up Story -->
+          <div class="pcb-details">
+            <p class="flagship-summary">
+              Designed, routed, exported <strong>.gerber</strong> fabrication files, and hand-soldered my first
+              custom PCB ordered through <strong>PCBWay</strong> (Feb 2024). Replaces a 16-jumper breadboard
+              rat's nest with a compact blue solder-mask handheld board pairing an <strong>Arduino Nano</strong>,
+              an <strong>8&times;8 1588BS dot matrix</strong>, current-limiting resistors, and 4 tactile buttons
+              running my custom C++ <code>LEDMatrix</code> library and arcade games.
+            </p>
+
+            <div class="spec-grid">
+              <div class="spec-item">
+                <span class="spec-k">LAYOUT TO FAB</span>
+                <span class="spec-v">Schematic capture &rarr; 2-layer copper routing &rarr; Gerber export &rarr; PCBWay fab &amp; through-hole soldering</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">DRIVER ARCHITECTURE</span>
+                <span class="spec-v">Compile-time <code>LEDMatrix&lt;8,8&gt;</code> C++ template — zero heap allocation on 2 KB AVR SRAM</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">PLAYABLE FIRMWARE</span>
+                <span class="spec-v">Runs modular <code>GameManager</code> with <code>Joystick_snake</code> and <code>RIPTetris</code></span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-k">DATASHEET &amp; REFS</span>
+                <span class="spec-v">Mapped 1588BS row/column anode-cathode pinout directly from datasheet + @great.scott.lab PCB guides</span>
+              </div>
+            </div>
+
+            <div class="card-footer-row">
+              <div class="tag-row">
+                <span class="chip chip--lang">PCBWay Gerber</span>
+                <span class="chip">ATmega328P</span>
+                <span class="chip">1588BS Matrix</span>
+                <span class="chip">C++ Templates</span>
+                <span class="chip">Soldering</span>
+              </div>
+              <div class="card-btn-group">
+                <button class="btn-case" type="button" data-case="pcbway-matrix">
+                  <span>Engineering Case Study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <a class="btn-repo-sm" href="https://github.com/Thedappolice/LEDMatrix" target="_blank" rel="noopener noreferrer">
+                  LEDMatrix &#8599;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Open-Source Repositories & Engineering Case Studies -->
+    <section class="section" id="projects" data-reveal>
       <div class="container">
         <div class="section-head section-head--wrap">
           <div>
-            <span class="section-kicker">02 // OPEN-SOURCE REPOSITORIES</span>
+            <span class="section-kicker">03 // REPOSITORIES &amp; DESIGN BREAKDOWNS</span>
             <h2>Hardware, Firmware &amp; Code</h2>
           </div>
 
@@ -227,11 +402,15 @@
           </div>
         </div>
 
+        <p class="section-intro">
+          Click <strong>Engineering Notes</strong> on any hardware/firmware project to inspect design choices,
+          parameters, constraints, and datasheet references directly from the source code.
+        </p>
+
         <div class="projects-grid" id="projects-grid">
-          <!-- Populated cleanly via script.js with full fallback -->
           <noscript>
             <p class="noscript-note">
-              Enable JavaScript to filter repositories, or browse all repositories directly at
+              Enable JavaScript to inspect engineering case studies, or browse all repositories at
               <a href="https://github.com/Thedappolice?tab=repositories">github.com/Thedappolice</a>.
             </p>
           </noscript>
@@ -239,12 +418,12 @@
       </div>
     </section>
 
-    <!-- Hardware & Engineering Stack -->
-    <section class="section" id="stack">
+    <!-- 04: Hardware & Engineering Stack -->
+    <section class="section" id="stack" data-reveal>
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">03 // BENCH &amp; TOOLCHAIN</span>
+            <span class="section-kicker">04 // BENCH &amp; TOOLCHAIN</span>
             <h2>Hardware &amp; Engineering Stack</h2>
           </div>
         </div>
@@ -282,8 +461,8 @@
             </div>
             <ul class="stack-list">
               <li>6-Axis IMUs: QMI8658, MPU6887, MPU6050</li>
-              <li>Displays: CO5300 AMOLED, MAX72xx, 8&times;8 LED, 7-Seg</li>
-              <li>Power &amp; IO: AXP2101 PMIC, TCA9554, CST9217 Touch</li>
+              <li>Displays: CO5300 AMOLED, MAX72xx, 1588BS, 7-Seg</li>
+              <li>Power &amp; IO: AXP2101 PMIC, TCA9554, CST9217</li>
             </ul>
           </article>
 
@@ -294,8 +473,8 @@
             </div>
             <ul class="stack-list">
               <li>C &amp; Embedded C++17 (Register &amp; Driver Level)</li>
-              <li>LVGL v8 / v9 &amp; Custom PSRAM Pipelines</li>
-              <li>PlatformIO, Arduino IDE, Git &amp; GitHub</li>
+              <li>PCB Layout, Gerber Export &amp; Through-Hole Bring-Up</li>
+              <li>LVGL v8 / v9, PlatformIO, Arduino IDE, Git</li>
               <li>Kotlin</li>
             </ul>
           </article>
@@ -304,14 +483,15 @@
     </section>
 
     <!-- Footer CTA -->
-    <section class="section section--compact">
+    <section class="section section--compact" data-reveal>
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="section-kicker">04 // CONNECT</span>
-            <h2>Explore the code on GitHub</h2>
+            <span class="section-kicker">05 // CONNECT</span>
+            <h2>Explore the source &amp; commits on GitHub</h2>
             <p class="cta-sub">
-              Every driver, flight-control module, and embedded experiment lives on my GitHub profile.
+              Open to embedded systems, firmware, and electrical engineering internships — every driver,
+              control loop, and schematic reference lives on GitHub.
             </p>
           </div>
           <a class="btn btn-primary" href="https://github.com/Thedappolice" target="_blank" rel="noopener noreferrer">
@@ -327,9 +507,28 @@
     <div class="container footer-inner">
       <span class="footer-mono">HENG CHEE SHENG // @THEDAPPOLICE</span>
       <span class="footer-sep" aria-hidden="true">&bull;</span>
-      <span>Built for desktop &amp; pocket AMOLED QR scans</span>
+      <span>Built for desktop reviews &amp; pocket AMOLED QR scans</span>
     </div>
   </footer>
+
+  <!-- Engineering Case-Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="case-drawer-backdrop" hidden>
+    <div class="drawer-panel" id="case-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker" id="drawer-kicker">ENGINEERING CASE STUDY</span>
+          <h2 class="drawer-title" id="drawer-title">Project Title</h2>
+        </div>
+        <button class="drawer-close" id="drawer-close-btn" type="button" aria-label="Close case study">
+          &times;
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-footer" id="drawer-footer"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
